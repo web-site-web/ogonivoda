@@ -98,11 +98,11 @@
     top:50%;
     left:50%;
     transform:translate(-50%, -50%);
-    width:clamp(280px, 65vw, 700px); /* Сделал больше */
+    width:clamp(280px, 65vw, 700px);
     height:auto;
     z-index:1;
     pointer-events:none;
-    opacity:0.55; /* Сделал ярче */
+    opacity:0.55;
     animation: breathe 5s ease-in-out infinite;
   }
 
@@ -486,9 +486,7 @@
   </button>
 
   <header class="hero">
-    <!-- Логотип на фоне -->
     <img src="images/logo_1.png" class="hero-logo" alt="">
-    
     <div class="hero-inner">
       <h1 class="reveal">Огонь и Вода</h1>
     </div>
@@ -556,26 +554,15 @@
   <div class="demo-banner">демо-сайт, не для продажи</div>
 
   <script>
-    /* ============================================================
-       СТАРТОВАЯ ТЕМА
-       ============================================================ */
     const root = document.documentElement;
     root.setAttribute('data-theme', 'dark');
-    localStorage.removeItem('theme');
 
-    /* ============================================================
-       ТЕМА
-       ============================================================ */
     const themeToggle = document.getElementById('themeToggle');
     themeToggle.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
     });
 
-    /* ============================================================
-       ВИДЕО-ХЕЛПЕР
-       ============================================================ */
     function buildVideo(candidates, onFail) {
       const v = document.createElement('video');
       v.muted = true;
@@ -607,9 +594,6 @@
       return v;
     }
 
-    /* ============================================================
-       БАННЕРЫ (ВЕРХНИЕ 3 ВИДЕО)
-       ============================================================ */
     const BANNER_FILES = [
       ['images/banners/banner1.mp4', 'images/banners/1.mp4'],
       ['images/banners/banner2.mp4', 'images/banners/2.mp4'],
@@ -625,9 +609,6 @@
       bannersTrack.appendChild(wrap);
     });
 
-    /* ============================================================
-       КАТАЛОГ
-       ============================================================ */
     const CATALOG = {
       nabors: [
         { folder: 'nabors', from: 1, to: 77 }
@@ -651,34 +632,32 @@
       ]
     };
 
-    // Видео из папки katalogs
     const CATALOG_VIDEOS = {
-  braslets: [
-    'images/katalogs/braslet.mp4',
-    'images/katalogs/braslet1.mp4',
-    'images/katalogs/braslet2.mp4',
-    'images/katalogs/braslet3.mp4',
-    'images/katalogs/braslet4.mp4',
-    'images/katalogs/braslet5.mp4',
-    'images/katalogs/braslet6.mp4',
-    'images/katalogs/braslet7.mp4',
-    'images/katalogs/braslet8.mp4',
-    'images/katalogs/braslet9.mp4',
-    'images/katalogs/braslet10.mp4',
-    'images/katalogs/braslet11.mp4',
-    'images/katalogs/braslet12.mp4',
-    'images/katalogs/braslet13.mp4',
-    'images/katalogs/braslet14.mp4'
-  ],
-  breloks: [
-    'images/katalogs/brelok.mp4'
-  ],
-  nabors: [
-    'images/katalogs/nabor.mp4'
-  ]
-};
+      braslets: [
+        'images/katalogs/braslet.mp4',
+        'images/katalogs/braslet1.mp4',
+        'images/katalogs/braslet2.mp4',
+        'images/katalogs/braslet3.mp4',
+        'images/katalogs/braslet4.mp4',
+        'images/katalogs/braslet5.mp4',
+        'images/katalogs/braslet6.mp4',
+        'images/katalogs/braslet7.mp4',
+        'images/katalogs/braslet8.mp4',
+        'images/katalogs/braslet9.mp4',
+        'images/katalogs/braslet10.mp4',
+        'images/katalogs/braslet11.mp4',
+        'images/katalogs/braslet12.mp4',
+        'images/katalogs/braslet13.mp4',
+        'images/katalogs/braslet14.mp4'
+      ],
+      breloks: [
+        'images/katalogs/brelok.mp4'
+      ],
+      nabors: [
+        'images/katalogs/nabor.mp4'
+      ]
+    };
 
-    // Специальное видео-баннер для раздела "Наборы" (занимает 1 место)
     const NABORS_BANNER = 'images/katalogs/banner.mp4';
 
     const grid = document.getElementById('grid');
@@ -753,7 +732,6 @@
 
       const items = [];
       
-      // Вставляем специальный баннер для наборов первым
       if (key === 'nabors' && NABORS_BANNER) {
         items.push({
           type: 'video-small',
@@ -816,9 +794,6 @@
       renderCategory(btn.dataset.cat);
     });
 
-    /* ============================================================
-       АНИМАЦИИ ПРИ ПРОКРУТКЕ
-       ============================================================ */
     let revealObserver = null;
 
     function revealInit() {
@@ -843,7 +818,6 @@
       });
     }
 
-    /* Стартовый рендер */
     renderCategory('nabors');
     revealInit();
   </script>
