@@ -750,12 +750,14 @@
 
       const videoList = CATALOG_VIDEOS[key] || [];
       
-      if (videoList.length > 0 && items.length > 4) {
+      if (videoList.length > 0 && items.length > 0) {
         videoList.forEach((vCandidates, index) => {
-          const fraction = (index + 1) / (videoList.length + 1);
-          const pos = Math.floor(items.length * fraction);
+          let pos = Math.floor(items.length * ((index + 1) / (videoList.length + 1)));
           
-          if (pos > 0 && pos < items.length - 1) {
+          if (pos <= 0) pos = 1; 
+          if (pos >= items.length) pos = items.length - 1; 
+          
+          if (pos > 0) {
             items.splice(pos, 0, {
               type: 'video',
               candidates: [vCandidates]
